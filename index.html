@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học liệu số Toán 9: Đo chiều cao cột cờ bằng tỉ số lượng giác</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome cho các biểu tượng giáo dục -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        /* Thanh trượt tùy chỉnh mượt mà */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #1d4ed8;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        /* Hiệu ứng lá cờ bay nhẹ */
+        @keyframes waveFlag {
+            0%, 100% { transform: skewY(0deg); }
+            50% { transform: skewY(-3deg); }
+        }
+        .flag-wave {
+            transform-origin: right center;
+            animation: waveFlag 2.5s ease-in-out infinite;
+        }
+        /* Chuyển tab mượt mà */
+        .tab-panel {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- KHUNG TRÌNH DUYỆT BÀI GIẢNG SỐ (MÔ PHỎNG GIAO DIỆN CHUẨN) -->
+    <div class="max-w-7xl w-full mx-auto px-2 sm:px-4 py-3 sm:py-5 flex-1 flex flex-col">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex-1 flex flex-col">
+            
+            <!-- Thanh tiêu đề kiểu trình duyệt bài giảng số (giống hình minh họa) -->
+            <header class="bg-slate-100 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <!-- 3 nút điều khiển cửa sổ -->
+                    <div class="hidden sm:flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-rose-500 inline-block"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-amber-400 inline-block"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block"></span>
+                    </div>
+                    <!-- Thanh địa chỉ / mô tả công cụ -->
+                    <div class="bg-white border border-slate-200 rounded-full px-3.5 py-1 text-xs sm:text-sm text-slate-600 flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-compass-drafting text-blue-600"></i>
+                        <span class="font-medium truncate max-w-[200px] sm:max-w-md">Toán 9 • Tỉ số lượng giác của góc nhọn • Hệ thức tam giác vuông</span>
+                    </div>
+                </div>
+
+                <!-- Nhãn BÀI GIẢNG SỐ & Thông tin Tiết học -->
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="toggleInfoModal()" class="text-xs sm:text-sm text-slate-600 hover:text-blue-700 bg-white hover:bg-blue-50 border border-slate-200 px-3 py-1.5 rounded-full font-medium transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-blue-600"></i>
+                        <span class="hidden md:inline">Kế hoạch dạy học</span>
+                    </button>
+                    <span class="bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full tracking-wide shadow-sm">
+                        BÀI GIẢNG SỐ - TOÁN 9
+                    </span>
+                </div>
+            </header>
+
+            <!-- Tiêu đề chính của Học liệu -->
+            <div class="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white px-5 py-4 sm:px-8 sm:py-5">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                    <div>
+                        <p class="text-blue-200 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-1">
+                            Chuyên đề Ứng dụng thực tiễn • Học liệu số 5
+                        </p>
+                        <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
+                            ĐO CHIỀU CAO CỘT CỜ BẰNG TỈ SỐ LƯỢNG GIÁC
+                        </h1>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs bg-white/10 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-white/15 self-start md:self-auto">
+                        <i class="fa-solid fa-chalkboard-user text-amber-300 text-base"></i>
+                        <div>
+                            <div class="font-semibold text-white">Tổ chức 2 tiết học:</div>
+                            <div class="text-blue-100">Tiết 1: Khám phá & làm giác kế • Tiết 2: Đo ngoài sân</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh điều hướng 5 Tabs hoạt động -->
+            <nav class="bg-slate-50 border-b border-slate-200 px-3 sm:px-6 pt-2 flex overflow-x-auto gap-1.5 no-scrollbar" role="tablist">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active-tab whitespace-nowrap px-4 py-3 rounded-t-xl font-semibold text-sm flex items-center gap-2 border-b-2 border-[#1d4ed8] bg-white text-[#1d4ed8] shadow-sm transition">
+                    <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center">1</span>
+                    <span>Khởi động</span>
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn whitespace-nowrap px-4 py-3 rounded-t-xl font-semibold text-sm flex items-center gap-2 border-b-2 border-transparent text-slate-600 hover:text-blue-700 hover:bg-white/60 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">2</span>
+                    <span>Khám phá tương tác</span>
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn whitespace-nowrap px-4 py-3 rounded-t-xl font-semibold text-sm flex items-center gap-2 border-b-2 border-transparent text-slate-600 hover:text-blue-700 hover:bg-white/60 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">3</span>
+                    <span>Làm giác kế (2 phút)</span>
+                </button>
+                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn whitespace-nowrap px-4 py-3 rounded-t-xl font-semibold text-sm flex items-center gap-2 border-b-2 border-transparent text-slate-600 hover:text-blue-700 hover:bg-white/60 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">4</span>
+                    <span>Thực hành & Nhập liệu nhóm</span>
+                </button>
+                <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn whitespace-nowrap px-4 py-3 rounded-t-xl font-semibold text-sm flex items-center gap-2 border-b-2 border-transparent text-slate-600 hover:text-blue-700 hover:bg-white/60 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">5</span>
+                    <span>Luyện tập củng cố</span>
+                </button>
+            </nav>
+
+            <!-- NỘI DUNG CHÍNH CÁC TAB -->
+            <main class="p-4 sm:p-6 lg:p-8 flex-1 bg-white">
+
+                <!-- ========================================================= -->
+                <!-- TAB 1: KHỞI ĐỘNG (Tình huống thực tiễn & Mô hình hóa)      -->
+                <!-- ========================================================= -->
+                <section id="tab-1" class="tab-panel">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Cột trái: Ảnh minh họa cột cờ sân trường (không có HS) -->
+                        <div class="lg:col-span-7 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-50 rounded-2xl border border-slate-200 p-4 sm:p-6 relative overflow-hidden shadow-inner">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-white/90 text-slate-700 text-xs font-semibold px-3 py-1 rounded-full shadow-sm border border-slate-200">
+                                    <i class="fa-solid fa-school text-blue-600 mr-1"></i> Bối cảnh: Sân trường (Ảnh không có học sinh)
+                                </span>
+                                <button id="toggleModelBtn" onclick="toggleMathModel()" class="bg-[#1d4ed8] hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-xl shadow transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i>
+                                    <span>Hiện mô hình tam giác vuông</span>
+                                </button>
+                            </div>
+
+                            <!-- SVG Minh họa Sân trường và Cột cờ -->
+                            <svg viewBox="0 0 600 360" class="w-full h-auto rounded-xl">
+                                <!-- Bầu trời & Mây -->
+                                <circle cx="510" cy="60" r="26" fill="#fde047" opacity="0.85"/>
+                                <g fill="#ffffff" opacity="0.85">
+                                    <ellipse cx="120" cy="65" rx="35" ry="14"/>
+                                    <ellipse cx="145" cy="60" rx="25" ry="12"/>
+                                    <ellipse cx="380" cy="85" rx="30" ry="11"/>
+                                </g>
+                                
+                                <!-- Dãy phòng học phía xa -->
+                                <rect x="40" y="190" width="210" height="90" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                                <polygon points="32,190 145,155 258,190" fill="#dc2626"/>
+                                <!-- Cửa sổ lớp học -->
+                                <g fill="#bae6fd" stroke="#64748b" stroke-width="1">
+                                    <rect x="60" y="210" width="26" height="32" rx="2"/>
+                                    <rect x="105" y="210" width="26" height="32" rx="2"/>
+                                    <rect x="155" y="210" width="26" height="32" rx="2"/>
+                                    <rect x="200" y="210" width="26" height="32" rx="2"/>
+                                </g>
+                                <rect x="128" y="248" width="24" height="32" fill="#92400e"/>
+
+                                <!-- Cây xanh sân trường -->
+                                <rect x="295" y="235" width="10" height="45" fill="#78350f"/>
+                                <circle cx="300" cy="215" r="28" fill="#22c55e"/>
+                                <circle cx="282" cy="225" r="20" fill="#16a34a"/>
+                                <circle cx="318" cy="225" r="20" fill="#15803d"/>
+
+                                <!-- Sân trường lát gạch -->
+                                <rect x="0" y="280" width="600" height="80" fill="#cbd5e1"/>
+                                <line x1="0" y1="280" x2="600" y2="280" stroke="#16a34a" stroke-width="4"/>
+
+                                <!-- Bệ cột cờ -->
+                                <rect x="425" y="262" width="50" height="18" rx="2" fill="#64748b"/>
+                                <rect x="435" y="248" width="30" height="14" rx="2" fill="#475569"/>
+
+                                <!-- Thân cột cờ cao vút -->
+                                <line x1="450" y1="45" x2="450" y2="248" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="450" cy="42" r="5" fill="#eab308"/>
+
+                                <!-- Lá cờ đỏ sao vàng tung bay -->
+                                <g class="flag-wave">
+                                    <polygon points="447,48 380,62 447,82" fill="#dc2626"/>
+                                    <polygon points="418,60 420,66 426,66 421,70 423,75 418,72 413,75 415,70 410,66 416,66" fill="#facc15"/>
+                                </g>
+
+                                <!-- Dấu hỏi lớn trên thân cột cờ -->
+                                <g id="questionBadge">
+                                    <rect x="465" y="130" width="95" height="38" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                                    <text x="512" y="154" text-anchor="middle" font-size="15" font-weight="800" fill="#b45309">h = ? mét</text>
+                                </g>
+
+                                <!-- Lớp phủ mô hình hóa toán học (ẩn mặc định, bật khi bấm nút) -->
+                                <g id="mathModelOverlay" class="hidden">
+                                    <!-- Điểm đứng quan sát -->
+                                    <circle cx="140" cy="235" r="6" fill="#1d4ed8"/>
+                                    <text x="115" y="225" font-size="13" font-weight="700" fill="#1d4ed8">Mắt (A)</text>
+                                    
+                                    <!-- Tam giác vuông ABC -->
+                                    <polygon points="140,235 450,235 450,45" fill="rgba(29, 78, 216, 0.12)" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6,4"/>
+                                    <!-- Ký hiệu góc vuông tại C -->
+                                    <polyline points="436,235 436,221 450,221" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+                                    <!-- Cung góc nhọn alpha tại A -->
+                                    <path d="M 185,235 A 45,45 0 0,0 177,212" fill="none" stroke="#dc2626" stroke-width="3"/>
+                                    <text x="195" y="226" font-size="15" font-weight="800" fill="#dc2626">α</text>
+                                    
+                                    <!-- Nhãn các cạnh -->
+                                    <text x="295" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Khoảng cách d (đo được)</text>
+                                    <text x="462" y="145" font-size="13" font-weight="700" fill="#dc2626">Đoạn BC = d · tan α</text>
+                                    <line x1="140" y1="235" x2="140" y2="280" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,3"/>
+                                    <text x="85" y="263" font-size="12" font-weight="700" fill="#059669">h_mắt</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Cột phải: Câu hỏi gợi mở & Nhiệm vụ học tập -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-2xl shadow-sm">
+                                <div class="flex items-center gap-2 text-amber-800 font-bold text-sm uppercase tracking-wider mb-2">
+                                    <i class="fa-solid fa-lightbulb text-amber-500 text-lg"></i>
+                                    <span>Tình huống thực tiễn</span>
+                                </div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug mb-3">
+                                    “Làm sao để đo được chiều cao của cột cờ sân trường mà không cần trèo lên đỉnh cột cờ?”
+                                </h2>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Cột cờ rất cao, ta không thể dùng thước dây kéo trực tiếp từ đỉnh xuống chân cột. Với kiến thức <strong>Tỉ số lượng giác của góc nhọn</strong>, chúng ta hoàn toàn có thể đo gián tiếp ngay từ mặt đất!
+                                </p>
+                            </div>
+
+                            <!-- Gợi ý tư duy 3 bước -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+                                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-brain text-blue-600"></i>
+                                    <span>Gợi ý tư duy giải quyết vấn đề:</span>
+                                </h3>
+                                <ul class="space-y-2.5 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <span><strong>Đo dưới mặt đất:</strong> Dùng thước dây đo khoảng cách <code class="bg-white px-1.5 py-0.5 rounded border font-semibold text-blue-700">d</code> từ chân người đứng đến chân cột cờ, và chiều cao <code class="bg-white px-1.5 py-0.5 rounded border font-semibold text-blue-700">h_mắt</code> từ mặt đất đến mắt.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <span><strong>Đo góc nâng:</strong> Dùng <em>giác kế tự làm</em> ngắm từ mắt tới đỉnh cột cờ để xác định góc nâng <code class="bg-white px-1.5 py-0.5 rounded border font-semibold text-rose-600">α</code> so với phương nằm ngang.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <span><strong>Tính toán:</strong> Áp dụng tỉ số <code class="bg-white px-1.5 py-0.5 rounded border font-semibold text-emerald-700">tan α = đối / kề</code> trong tam giác vuông để tìm chiều cao cột cờ!</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-1 flex justify-end">
+                                <button onclick="switchTab(2)" class="bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                                    <span>Sang Bước 2: Khám phá mô phỏng</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- TAB 2: KHÁM PHÁ TƯƠNG TÁC (MÔ PHỎNG GEOGEBRA & BẢNG TỈ SỐ) -->
+                <!-- ========================================================= -->
+                <section id="tab-2" class="tab-panel hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        
+                        <!-- CỘT TRÁI (7/12): Khung vẽ mô phỏng hình học tương tác -->
+                        <div class="lg:col-span-7 flex flex-col justify-between bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">
+                                    Đo chiều cao cột cờ (tỉ số lượng giác)
+                                </h2>
+                                <button onclick="resetSimulation()" class="text-xs font-semibold text-blue-700 hover:bg-blue-100 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200 transition">
+                                    <i class="fa-solid fa-rotate-left mr-1"></i> Đặt lại mẫu (35°, 10m)
+                                </button>
+                            </div>
+
+                            <!-- Khung SVG trực quan sát với hình minh họa trong tài liệu -->
+                            <div class="bg-white rounded-xl border border-slate-200 p-2 sm:p-3 shadow-sm flex-1 flex items-center justify-center">
+                                <svg id="simSvg" viewBox="0 0 560 360" class="w-full h-auto max-h-[370px]">
+                                    <!-- Đường mặt đất màu xanh lá đậm (giống hình minh họa) -->
+                                    <line x1="25" y1="305" x2="525" y2="305" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+
+                                    <!-- Cột cờ thẳng đứng màu xám đậm -->
+                                    <line id="svgPole" x1="455" y1="65" x2="455" y2="305" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                                    
+                                    <!-- Lá cờ tam giác màu đỏ hướng sang trái (giống hình minh họa) -->
+                                    <polygon id="svgFlag" points="452,68 385,84 452,102" fill="#dc2626"/>
+
+                                    <!-- Nhãn chiều cao h bên phải cột cờ -->
+                                    <line x1="472" y1="65" x2="472" y2="305" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                    <line x1="467" y1="65" x2="477" y2="65" stroke="#ea580c" stroke-width="1.5"/>
+                                    <line x1="467" y1="305" x2="477" y2="305" stroke="#ea580c" stroke-width="1.5"/>
+                                    <text id="svgHeightLabel" x="484" y="190" font-size="16" font-weight="800" fill="#ea580c">h = 8,5 m</text>
+
+                                    <!-- Nhân vật người đo (stick figure rõ nét giống hình minh họa) -->
+                                    <g id="svgPerson" transform="translate(115, 0)">
+                                        <!-- Đầu -->
+                                        <circle cx="0" cy="242" r="11" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                                        <!-- Thân -->
+                                        <line x1="0" y1="253" x2="0" y2="283" stroke="#1e293b" stroke-width="2.5"/>
+                                        <!-- Tay cầm giác kế ngang tầm mắt -->
+                                        <line x1="0" y1="262" x2="18" y2="256" stroke="#1e293b" stroke-width="2.5"/>
+                                        <!-- Giác kế nhỏ trên tay -->
+                                        <path d="M 15,256 A 7,7 0 0,1 24,251" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+                                        <!-- Hai chân -->
+                                        <line x1="0" y1="283" x2="-10" y2="305" stroke="#1e293b" stroke-width="2.5"/>
+                                        <line x1="0" y1="283" x2="10" y2="305" stroke="#1e293b" stroke-width="2.5"/>
+                                    </g>
+
+                                    <!-- Đường tầm mắt nằm ngang nét đứt màu xám -->
+                                    <line id="svgHorizontalLine" x1="133" y1="256" x2="455" y2="256" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+
+                                    <!-- Tia ngắm màu cam nét đứt từ mắt đến đỉnh cột cờ -->
+                                    <line id="svgSightLine" x1="133" y1="256" x2="455" y2="65" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="7,5"/>
+
+                                    <!-- Cung góc màu đỏ và số đo góc -->
+                                    <path id="svgAngleArc" d="M 183,256 A 50,50 0 0,0 174,227" fill="none" stroke="#dc2626" stroke-width="3"/>
+                                    <text id="svgAngleText" x="190" y="246" font-size="15" font-weight="800" fill="#dc2626">35°</text>
+
+                                    <!-- Nhãn chiều cao mắt h_mắt ở bên phải đường ngang -->
+                                    <text id="svgEyeLabel" x="466" y="284" font-size="13" font-weight="700" fill="#64748b">1,5 m</text>
+
+                                    <!-- Đoạn đo khoảng cách d bên dưới mặt đất -->
+                                    <line id="svgDistLine" x1="115" y1="322" x2="455" y2="322" stroke="#1e293b" stroke-width="1.8"/>
+                                    <line id="svgDistTickL" x1="115" y1="317" x2="115" y2="327" stroke="#1e293b" stroke-width="1.8"/>
+                                    <line x1="455" y1="317" x2="455" y2="327" stroke="#1e293b" stroke-width="1.8"/>
+                                    <text id="svgDistText" x="285" y="342" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">10 m</text>
+                                </svg>
+                            </div>
+
+                            <!-- Bộ 3 thanh trượt điều khiển tương tác -->
+                            <div class="mt-4 bg-white rounded-xl border border-slate-200 p-4 space-y-3.5 shadow-sm">
+                                <!-- Thanh trượt 1: Góc nâng alpha -->
+                                <div>
+                                    <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                                        <span class="text-rose-600 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-angle-up"></i> Góc nâng α (kéo để thay đổi góc):
+                                        </span>
+                                        <span id="valAlpha" class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-md font-extrabold">35°</span>
+                                    </div>
+                                    <input type="range" id="sliderAlpha" min="15" max="65" step="1" value="35" oninput="updateSimulation()" class="w-full">
+                                    <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                                        <span>15°</span>
+                                        <span>30°</span>
+                                        <span>45°</span>
+                                        <span>65°</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 border-t border-slate-100">
+                                    <!-- Thanh trượt 2: Khoảng cách d -->
+                                    <div>
+                                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                                            <span class="text-slate-700">Khoảng cách d:</span>
+                                            <span id="valDist" class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-md">10 m</span>
+                                        </div>
+                                        <input type="range" id="sliderDist" min="5" max="25" step="0.5" value="10" oninput="updateSimulation()" class="w-full">
+                                    </div>
+
+                                    <!-- Thanh trượt 3: Chiều cao mắt h_mắt -->
+                                    <div>
+                                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                                            <span class="text-slate-700">Chiều cao mắt h<sub>mắt</sub>:</span>
+                                            <span id="valEye" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md">1,5 m</span>
+                                        </div>
+                                        <input type="range" id="sliderEye" min="1.2" max="1.8" step="0.05" value="1.5" oninput="updateSimulation()" class="w-full">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CỘT PHẢI (5/12): Tính chiều cao & Bảng tỉ số lượng giác động -->
+                        <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+                            
+                            <!-- Hộp Tính chiều cao (nền vàng nhạt bo góc y hệt hình minh họa) -->
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-800 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-calculator text-amber-600"></i>
+                                    <span>Tính chiều cao:</span>
+                                </h3>
+                                <div class="bg-[#fef9c3] border-2 border-[#f59e0b] rounded-2xl p-4 sm:p-5 shadow-sm">
+                                    <div id="formulaLine1" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mb-2">
+                                        h = 10 · tan 35° + 1,5
+                                    </div>
+                                    <div id="formulaLine2" class="text-base sm:text-lg font-semibold text-slate-700">
+                                        ≈ 10 · 0,70 + 1,5 ≈ <span class="text-rose-600 font-extrabold text-xl">8,5 (m)</span>
+                                    </div>
+                                    <p class="text-xs text-amber-900/80 mt-3 pt-2.5 border-t border-amber-300/60">
+                                        * Công thức tổng quát: <strong>h = d · tan α + h<sub>mắt</sub></strong> (trong tam giác vuông có cạnh kề là d, cạnh đối là h - h<sub>mắt</sub>).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Bảng tra tỉ số lượng giác động (giống hình minh họa) -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+                                        <i class="fa-solid fa-table text-blue-600"></i>
+                                        <span>Mô phỏng – kéo góc, xem tỉ số:</span>
+                                    </h3>
+                                </div>
+                                <div class="overflow-hidden rounded-xl border border-slate-300 shadow-sm">
+                                    <table class="w-full text-center border-collapse text-sm">
+                                        <thead>
+                                            <tr class="bg-slate-200/80 text-slate-800 font-bold">
+                                                <th class="py-2.5 px-2 border-b border-r border-slate-300">góc</th>
+                                                <th class="py-2.5 px-2 border-b border-r border-slate-300">30°</th>
+                                                <th class="py-2.5 px-2 border-b border-r border-slate-300">35°</th>
+                                                <th class="py-2.5 px-2 border-b border-r border-slate-300">45°</th>
+                                                <th id="thCurrentAngle" class="py-2.5 px-2 border-b bg-blue-100 text-blue-800 font-extrabold">
+                                                    α = 35°
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-200 bg-white">
+                                            <tr>
+                                                <td class="py-2.5 px-2 font-bold bg-slate-100 border-r border-slate-300">sin</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,50</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,57</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,71</td>
+                                                <td id="tdSin" class="py-2.5 px-2 font-bold bg-blue-50/70 text-blue-800">0,57</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-2 font-bold bg-slate-100 border-r border-slate-300">cos</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,87</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,82</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,71</td>
+                                                <td id="tdCos" class="py-2.5 px-2 font-bold bg-blue-50/70 text-blue-800">0,82</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-2 font-bold bg-slate-100 border-r border-slate-300">tan</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,58</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">0,70</td>
+                                                <td class="py-2.5 px-2 border-r border-slate-200">1,00</td>
+                                                <td id="tdTan" class="py-2.5 px-2 font-extrabold bg-amber-100/80 text-rose-700">0,70</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Ghi chú rút ra kiến thức -->
+                                <div class="mt-2.5 bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 flex items-start gap-2">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-blue-600 mt-0.5"></i>
+                                    <span><strong>Nhận xét khám phá:</strong> Khi giữ nguyên góc <strong>α</strong> và kéo thay đổi khoảng cách <strong>d</strong>, các giá trị <em>sin α, cos α, tan α</em> <strong>không thay đổi</strong>. Tỉ số lượng giác chỉ phụ thuộc vào độ lớn của góc nhọn α!</span>
+                                </div>
+                            </div>
+
+                            <!-- Hộp xanh nhạt gợi ý nhiệm vụ (giống hình minh họa) -->
+                            <div class="bg-[#dcfce7] border border-[#22c55e] rounded-2xl p-4 text-sm text-emerald-950 flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="font-semibold">HS tự làm giác kế bằng thước đo góc,</p>
+                                    <p class="text-xs text-emerald-800 mt-0.5">nhập số đo vào phiếu thực hành để tính chiều cao.</p>
+                                </div>
+                                <button onclick="switchTab(3)" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition">
+                                    Làm giác kế <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- TAB 3: HƯỚNG DẪN LÀM GIÁC KẾ (2 PHÚT + MÔ PHỎNG ĐỌC GÓC) -->
+                <!-- ========================================================= -->
+                <section id="tab-3" class="tab-panel hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Cột trái: Hướng dẫn dụng cụ & 4 bước chế tạo -->
+                        <div class="lg:col-span-6 space-y-5">
+                            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h2 class="text-lg font-extrabold text-blue-950 flex items-center gap-2">
+                                        <i class="fa-solid fa-tools text-blue-600"></i>
+                                        <span>Chuẩn bị dụng cụ làm giác kế đơn giản</span>
+                                    </h2>
+                                    <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                                        <i class="fa-regular fa-clock mr-1"></i> 2 phút
+                                    </span>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs font-semibold text-slate-700">
+                                    <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                                        <i class="fa-solid fa-compass-drafting text-2xl text-blue-600 mb-1.5 block"></i>
+                                        Thước đo góc 180°
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                                        <i class="fa-solid fa-grip-lines text-2xl text-amber-500 mb-1.5 block"></i>
+                                        1 Ống hút thẳng
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                                        <i class="fa-solid fa-weight-hanging text-2xl text-rose-600 mb-1.5 block"></i>
+                                        Sợi chỉ + Vật nặng (dây dọi)
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                                        <i class="fa-solid fa-tape text-2xl text-emerald-600 mb-1.5 block"></i>
+                                        Băng dính & Thước dây
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4 Bước lắp ráp chi tiết -->
+                            <div class="space-y-3">
+                                <h3 class="font-extrabold text-slate-800 text-base">Quy trình 4 bước lắp ráp và ngắm đo:</h3>
+                                
+                                <div class="flex gap-3.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                    <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0">1</div>
+                                    <div class="text-sm">
+                                        <div class="font-bold text-slate-900">Gắn ống ngắm</div>
+                                        <p class="text-slate-600">Dùng băng dính dán cố định ống hút dọc theo cạnh thẳng (đường nối 0° – 180°) của thước đo góc.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-3.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                    <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0">2</div>
+                                    <div class="text-sm">
+                                        <div class="font-bold text-slate-900">Treo dây dọi tại tâm thước</div>
+                                        <p class="text-slate-600">Buộc sợi chỉ vào đúng tâm của thước đo góc (vị trí vạch 90° trên cạnh thẳng), đầu dưới treo vật nặng nhỏ để dây luôn thẳng đứng theo phương trọng lực.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-3.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                    <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0">3</div>
+                                    <div class="text-sm">
+                                        <div class="font-bold text-slate-900">Ngắm qua ống hút tới đỉnh cột cờ</div>
+                                        <p class="text-slate-600">Đặt mắt nhìn xuyên qua lỗ ống hút sao cho thấy đúng đỉnh cột cờ. Giữ yên thước để dây dọi đứng yên.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-3.5 bg-amber-50 p-3.5 rounded-xl border border-amber-300">
+                                    <div class="w-8 h-8 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center shrink-0">4</div>
+                                    <div class="text-sm">
+                                        <div class="font-bold text-amber-950">Quy tắc đọc góc nâng α chuẩn xác!</div>
+                                        <p class="text-amber-900">Khi ngắm ngang, dây dọi chỉ vạch <strong>90°</strong>. Khi ngước lên góc α, dây dọi lệch sang vạch <strong>β</strong> (ví dụ 55°). Khi đó: <br>
+                                        <span class="inline-block mt-1 bg-white px-2.5 py-1 rounded border border-amber-300 font-extrabold text-rose-600">Góc nâng α = |90° − vạch dây dọi chỉ|</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cột phải: Mô phỏng thao tác cầm giác kế & Mini-Quiz kiểm tra đọc góc -->
+                        <div class="lg:col-span-6 space-y-5">
+                            <!-- Mô phỏng tương tác Giác kế thực tế -->
+                            <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-sky-400">
+                                        <i class="fa-solid fa-vr-cardboard mr-1"></i> Mô phỏng cách đọc số đo giác kế
+                                    </span>
+                                    <span id="clinometerReadout" class="bg-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                                        Góc nâng α = 35°
+                                    </span>
+                                </div>
+
+                                <!-- SVG Giác kế xoay nghiêng theo góc ngắm -->
+                                <svg viewBox="0 0 420 250" class="w-full h-auto bg-slate-800/80 rounded-xl border border-slate-700 my-2">
+                                    <!-- Đường phương ngang tham chiếu -->
+                                    <line x1="40" y1="85" x2="380" y2="85" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                    <text x="325" y="78" font-size="11" fill="#94a3b8">Phương ngang</text>
+
+                                    <!-- Nhóm thước đo góc + ống hút xoay quanh tâm (210, 85) -->
+                                    <g id="clinometerGroup" transform="rotate(-35, 210, 85)">
+                                        <!-- Nửa hình tròn thước đo góc quay xuống dưới -->
+                                        <path d="M 100,85 A 110,110 0 0,0 320,85 Z" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+                                        <!-- Các vạch chia độ chính -->
+                                        <line x1="210" y1="85" x2="210" y2="195" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2,2"/>
+                                        <text x="210" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#bae6fd">90°</text>
+                                        <text x="122" y="102" font-size="11" font-weight="700" fill="#bae6fd">0°</text>
+                                        <text x="298" y="102" text-anchor="end" font-size="11" font-weight="700" fill="#bae6fd">180°</text>
+                                        
+                                        <!-- Vạch 55 độ (tương ứng góc nâng 35 độ) -->
+                                        <line x1="210" y1="85" x2="147" y2="175" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+                                        <text x="135" y="168" font-size="11" fill="#fde047">55°</text>
+
+                                        <!-- Ống hút gắn trên cạnh thẳng -->
+                                        <rect x="90" y="73" width="240" height="11" rx="4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+                                        <text x="210" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fcd34d">Ống hút ngắm đỉnh cột cờ →</text>
+                                    </g>
+
+                                    <!-- Dây dọi luôn thẳng đứng từ tâm (210, 85) xuống dưới -->
+                                    <line x1="210" y1="85" x2="210" y2="225" stroke="#f43f5e" stroke-width="2.5"/>
+                                    <circle cx="210" cy="85" r="4" fill="#ffffff"/>
+                                    <!-- Quả nặng dây dọi -->
+                                    <polygon points="203,222 217,222 210,238" fill="#f43f5e"/>
+                                    <text x="222" y="218" font-size="11" font-weight="700" fill="#fda4af">Dây dọi thẳng đứng</text>
+                                    <text id="plumbReadingText" x="222" y="155" font-size="12" font-weight="800" fill="#fde047">Chỉ vạch: 55°</text>
+                                </svg>
+
+                                <!-- Thanh trượt thử nghiêng giác kế -->
+                                <div class="mt-2">
+                                    <div class="flex justify-between text-xs text-slate-300 mb-1">
+                                        <span>Thử ngước ống hút lên cao:</span>
+                                        <span id="clinoCalcText" class="font-bold text-amber-300">90° - 55° = 35°</span>
+                                    </div>
+                                    <input type="range" id="clinoSlider" min="10" max="60" value="35" oninput="updateClinometer()" class="w-full">
+                                </div>
+                            </div>
+
+                            <!-- Mini-Quiz kiểm tra nhanh cách đọc giác kế -->
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5">
+                                <h4 class="font-extrabold text-emerald-950 text-sm sm:text-base mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                    <span>Kiểm tra nhanh trước khi ra sân:</span>
+                                </h4>
+                                <p class="text-sm text-slate-700 mb-3">
+                                    Bạn An ngắm đỉnh cột cờ qua ống hút giác kế và thấy dây dọi chỉ đúng vạch <strong>60°</strong> trên thước đo góc. Hỏi góc nâng α bằng bao nhiêu độ?
+                                </p>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="checkClinoQuiz(60, this)" class="clino-quiz-btn bg-white hover:bg-emerald-100 border border-slate-300 rounded-xl py-2 font-bold text-sm text-slate-800 transition">
+                                        60°
+                                    </button>
+                                    <button onclick="checkClinoQuiz(30, this)" class="clino-quiz-btn bg-white hover:bg-emerald-100 border border-slate-300 rounded-xl py-2 font-bold text-sm text-slate-800 transition">
+                                        30°
+                                    </button>
+                                    <button onclick="checkClinoQuiz(45, this)" class="clino-quiz-btn bg-white hover:bg-emerald-100 border border-slate-300 rounded-xl py-2 font-bold text-sm text-slate-800 transition">
+                                        45°
+                                    </button>
+                                </div>
+                                <div id="clinoQuizFeedback" class="mt-2.5 text-xs font-semibold hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- TAB 4: THỰC HÀNH & NHẬP LIỆU NHÓM (THAY GOOGLE FORMS)      -->
+                <!-- ========================================================= -->
+                <section id="tab-4" class="tab-panel hidden">
+                    <!-- Lưu ý an toàn ngoài sân trường (trích nguyên văn từ tài liệu) -->
+                    <div class="bg-emerald-50 border-l-4 border-emerald-600 rounded-r-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 text-xl mt-0.5"></i>
+                            <div class="text-sm text-emerald-950">
+                                <span class="font-extrabold uppercase text-emerald-800">Lưu ý an toàn & bảo mật ngoài sân trường: </span>
+                                <span>Không chụp ảnh, quay video mặt HS khi đo ngoài sân; bảo đảm an toàn khi HS di chuyển và giữ khoảng cách trật tự giữa các nhóm.</span>
+                            </div>
+                        </div>
+                        <span class="shrink-0 text-xs font-bold bg-white text-emerald-800 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-center">
+                            Tiết 2: Thực hành ngoài sân
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Cột trái (5/12): Phiếu nhập số liệu thực hành (Thay thế Google Forms) -->
+                        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm">
+                            <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200">
+                                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-file-pen"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-extrabold text-slate-900 text-base">Phiếu nhập số liệu đo thực tế</h2>
+                                    <p class="text-xs text-slate-500">Nhập số đo của nhóm để tự động tính & tổng hợp</p>
+                                </div>
+                            </div>
+
+                            <form id="groupForm" onsubmit="addGroupRecord(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tên nhóm thực hành</label>
+                                    <input type="text" id="inputGroupName" required placeholder="Ví dụ: Nhóm 4 - Tổ 4" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Khoảng cách d (m)</label>
+                                        <input type="number" id="inputDist" step="0.1" min="1" max="100" required placeholder="VD: 12.0" oninput="previewGroupCalc()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Chiều cao mắt (m)</label>
+                                        <input type="number" id="inputEye" step="0.01" min="0.5" max="2.5" required value="1.50" oninput="previewGroupCalc()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Góc nâng α đo được (độ)</label>
+                                    <input type="number" id="inputAngle" step="0.5" min="5" max="85" required placeholder="VD: 31" oninput="previewGroupCalc()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <p class="text-[11px] text-slate-500 mt-1">* Nhắc nhở: α = 90° − số đo dây dọi chỉ trên thước.</p>
+                                </div>
+
+                                <!-- Xem trước kết quả tự động tính -->
+                                <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-center justify-between">
+                                    <span class="text-xs font-bold text-amber-900">Chiều cao cột cờ h tính được:</span>
+                                    <span id="previewHeightResult" class="text-base font-extrabold text-rose-600">-- m</span>
+                                </div>
+
+                                <button type="submit" class="w-full bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Gửi kết quả vào bảng tổng hợp lớp</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Cột phải (7/12): Bảng tổng hợp kết quả các nhóm & Biểu đồ cột so sánh -->
+                        <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                            
+                            <!-- Bảng tổng hợp số liệu các nhóm -->
+                            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
+                                        <i class="fa-solid fa-table-list text-blue-600"></i>
+                                        <span>Bảng tổng hợp kết quả đo các nhóm</span>
+                                    </h3>
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs font-extrabold px-3 py-1.5 rounded-lg">
+                                            Trung bình lớp: <span id="avgClassHeight" class="text-rose-600 text-sm">8,52 m</span>
+                                        </span>
+                                        <button onclick="resetSampleGroups()" title="Khôi phục dữ liệu mẫu" class="text-xs text-slate-500 hover:text-blue-600 p-1.5 rounded-lg border border-slate-200">
+                                            <i class="fa-solid fa-rotate"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                                    <table class="w-full text-sm text-left border-collapse">
+                                        <thead class="bg-slate-100 text-slate-700 font-bold text-xs uppercase">
+                                            <tr>
+                                                <th class="py-2.5 px-3 border-b">Nhóm</th>
+                                                <th class="py-2.5 px-3 border-b text-center">d (m)</th>
+                                                <th class="py-2.5 px-3 border-b text-center">h<sub>mắt</sub> (m)</th>
+                                                <th class="py-2.5 px-3 border-b text-center">Góc α</th>
+                                                <th class="py-2.5 px-3 border-b text-right bg-amber-50 text-amber-900">Chiều cao h</th>
+                                                <th class="py-2.5 px-2 border-b text-center w-10"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="groupTableBody" class="divide-y divide-slate-100">
+                                            <!-- Dữ liệu được render động bằng JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Biểu đồ cột so sánh kết quả giữa các nhóm (Thảo luận sai số thực tế) -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-2">
+                                        <i class="fa-solid fa-chart-column text-indigo-600"></i>
+                                        <span>Biểu đồ so sánh kết quả giữa các nhóm</span>
+                                    </h3>
+                                    <span class="text-xs text-slate-500">Đơn vị: mét (m)</span>
+                                </div>
+                                
+                                <!-- Khu vực vẽ biểu đồ cột trực quan -->
+                                <div id="barChartContainer" class="space-y-2.5 pt-1">
+                                    <!-- Các thanh biểu đồ render bằng JS -->
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-600 flex items-start gap-2">
+                                    <i class="fa-solid fa-comments text-amber-500 mt-0.5"></i>
+                                    <span><strong>Câu hỏi thảo luận lớp:</strong> Vì sao kết quả đo chiều cao cột cờ giữa các nhóm có sự chênh lệch nhẹ (sai số ±0,1m - 0,3m)? <em>(Gợi ý: Do độ nghiêng mặt sân, gió làm dây dọi rung, hoặc sai số khi đọc vạch chia độ trên giác kế tự làm).</em></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- TAB 5: LUYỆN TẬP CỦNG CỐ (TỰ CHẤM ĐIỂM TỰ ĐỘNG)            -->
+                <!-- ========================================================= -->
+                <section id="tab-5" class="tab-panel hidden">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+                            <div>
+                                <h2 class="text-xl font-extrabold text-slate-900">Phiếu luyện tập củng cố kiến thức</h2>
+                                <p class="text-sm text-slate-600">Vận dụng tỉ số lượng giác giải quyết bài toán đo chiều cao & khoảng cách thực tế.</p>
+                            </div>
+                            <div id="quizScoreBadge" class="bg-blue-50 border border-blue-200 text-blue-800 font-extrabold px-4 py-2 rounded-xl text-sm">
+                                Điểm số: <span id="scoreValue">0</span> / 4 câu
+                            </div>
+                        </div>
+
+                        <div id="quizList" class="space-y-5">
+                            <!-- Câu 1 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5" data-q="1" data-ans="B">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 mt-0.5">Câu 1</span>
+                                    <p class="font-bold text-slate-800 text-sm sm:text-base">
+                                        Để tính chiều cao đoạn cột cờ tính từ tầm mắt trở lên (cạnh đối của góc nâng α) khi biết khoảng cách nằm ngang <code class="text-blue-700 font-bold">d</code> (cạnh kề), ta sử dụng tỉ số lượng giác nào?
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-11">
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q1" value="A" class="accent-blue-600">
+                                        <span class="text-sm font-medium">A. sin α = đối / huyền</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q1" value="B" class="accent-blue-600">
+                                        <span class="text-sm font-medium">B. tan α = đối / kề</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q1" value="C" class="accent-blue-600">
+                                        <span class="text-sm font-medium">C. cos α = kề / huyền</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q1" value="D" class="accent-blue-600">
+                                        <span class="text-sm font-medium">D. cot α = đối / kề</span>
+                                    </label>
+                                </div>
+                                <div class="q-explain hidden mt-3 sm:ml-11 text-xs p-3 rounded-xl"></div>
+                            </div>
+
+                            <!-- Câu 2 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5" data-q="2" data-ans="C">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 mt-0.5">Câu 2</span>
+                                    <p class="font-bold text-slate-800 text-sm sm:text-base">
+                                        Một học sinh đứng cách chân một cái cây <strong>12 m</strong>, dùng giác kế đặt ở độ cao <strong>1,5 m</strong> ngắm thấy ngọn cây dưới góc nâng <strong>45°</strong>. Chiều cao của cây là bao nhiêu? (Biết tan 45° = 1)
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-11">
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q2" value="A" class="accent-blue-600">
+                                        <span class="text-sm font-medium">A. 12,0 m</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q2" value="B" class="accent-blue-600">
+                                        <span class="text-sm font-medium">B. 10,5 m</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q2" value="C" class="accent-blue-600">
+                                        <span class="text-sm font-medium">C. 13,5 m</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q2" value="D" class="accent-blue-600">
+                                        <span class="text-sm font-medium">D. 14,0 m</span>
+                                    </label>
+                                </div>
+                                <div class="q-explain hidden mt-3 sm:ml-11 text-xs p-3 rounded-xl"></div>
+                            </div>
+
+                            <!-- Câu 3 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5" data-q="3" data-ans="A">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 mt-0.5">Câu 3</span>
+                                    <p class="font-bold text-slate-800 text-sm sm:text-base">
+                                        Khi cùng đứng tại một khoảng cách 10 m so với cột cờ, nếu góc nâng α tăng từ 30° lên 45° thì điều gì xảy ra?
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-11">
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q3" value="A" class="accent-blue-600">
+                                        <span class="text-sm font-medium">A. Giá trị tan α tăng lên (từ 0,58 lên 1,00)</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q3" value="B" class="accent-blue-600">
+                                        <span class="text-sm font-medium">B. Giá trị tan α giảm đi</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q3" value="C" class="accent-blue-600">
+                                        <span class="text-sm font-medium">C. Giá trị tan α không đổi</span>
+                                    </label>
+                                    <label class="quiz-option flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                                        <input type="radio" name="q3" value="D" class="accent-blue-600">
+                                        <span class="text-sm font-medium">D. Chiều cao cột cờ bị giảm xuống</span>
+                                    </label>
+                                </div>
+                                <div class="q-explain hidden mt-3 sm:ml-11 text-xs p-3 rounded-xl"></div>
+                            </div>
+
+                            <!-- Câu 4: Tự luận ngắn điền số -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5" data-q="4" data-ans="8.7">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-amber-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 mt-0.5">Câu 4</span>
+                                    <p class="font-bold text-slate-800 text-sm sm:text-base">
+                                        Một tia nắng mặt trời tạo với mặt đất một góc <strong>30°</strong> và bóng của một cột điện trên mặt đất dài <strong>15 m</strong>. Tính chiều cao của cột điện (làm tròn đến 1 chữ số thập phân, biết tan 30° ≈ 0,58).
+                                    </p>
+                                </div>
+                                <div class="sm:pl-11 flex flex-wrap items-center gap-3">
+                                    <label class="text-sm font-semibold text-slate-700">Đáp số của em:</label>
+                                    <input type="number" step="0.1" id="q4Input" placeholder="Nhập số (VD: 8.7)" class="bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold w-44 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <span class="text-sm font-semibold text-slate-600">mét (m)</span>
+                                </div>
+                                <div class="q-explain hidden mt-3 sm:ml-11 text-xs p-3 rounded-xl"></div>
+                            </div>
+                        </div>
+
+                        <!-- Nút chấm điểm -->
+                        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                            <span class="text-sm text-blue-900 font-medium">Hoàn thành các câu hỏi và nhấn nút bên cạnh để xem kết quả chi tiết:</span>
+                            <div class="flex gap-2">
+                                <button onclick="resetQuiz()" class="bg-white hover:bg-slate-100 text-slate-700 font-bold px-4 py-2.5 rounded-xl border border-slate-300 text-sm transition">
+                                    Làm lại
+                                </button>
+                                <button onclick="gradeQuiz()" class="bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-xl shadow transition text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span>Chấm điểm bài làm</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Footer bản quyền học liệu số -->
+            <footer class="bg-slate-50 border-t border-slate-200 px-6 py-3 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <div>
+                    <strong>Học liệu số 5:</strong> Đo chiều cao cột cờ bằng tỉ số lượng giác • Nhóm chuyên môn Toán 9
+                </div>
+                <div>
+                    Yêu cầu cần đạt: Nhận biết sin, cos, tan, cot góc nhọn & giải quyết vấn đề thực tiễn
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- MODAL THÔNG TIN KẾ HOẠCH DẠY HỌC (TỪ BẢNG ĐẶC TẢ TRONG ẢNH) -->
+    <div id="infoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fadeIn">
+            <div class="bg-[#1d4ed8] text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base sm:text-lg">
+                    HỌC LIỆU 5. ĐO CHIỀU CAO CỘT CỜ BẰNG TỈ SỐ LƯỢNG GIÁC
+                </h3>
+                <button onclick="toggleInfoModal()" class="text-white/80 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 max-h-[75vh] overflow-y-auto">
+                <table class="w-full text-sm border-collapse border border-slate-300">
+                    <tbody>
+                        <tr>
+                            <td class="bg-slate-100 font-bold p-2.5 border border-slate-300 w-1/3">Nhóm chuyên môn</td>
+                            <td class="p-2.5 border border-slate-300">Toán</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-slate-100 font-bold p-2.5 border border-slate-300">Lớp – Bài/chủ đề</td>
+                            <td class="p-2.5 border border-slate-300">Toán 9 – Tỉ số lượng giác của góc nhọn; hệ thức giữa cạnh và góc trong tam giác vuông</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-slate-100 font-bold p-2.5 border border-slate-300">Loại học liệu</td>
+                            <td class="p-2.5 border border-slate-300">Bài giảng số tương tác</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-slate-100 font-bold p-2.5 border border-slate-300">Yêu cầu cần đạt</td>
+                            <td class="p-2.5 border border-slate-300">Nhận biết được các giá trị sin, côsin, tang, côtang của góc nhọn; giải quyết được một số vấn đề thực tiễn gắn với tỉ số lượng giác (đo chiều cao, khoảng cách).</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-slate-100 font-bold p-2.5 border border-slate-300">Chuẩn bị</td>
+                            <td class="p-2.5 border border-slate-300">Thước đo góc, ống hút, dây dọi (làm giác kế); thước dây.</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-slate-100 font-bold p-2.5 border border-slate-300">Tổ chức trong tiết học</td>
+                            <td class="p-2.5 border border-slate-300">
+                                <strong>Tiết 1:</strong> Trên lớp (khởi động, khám phá mô phỏng, làm giác kế).<br>
+                                <strong>Tiết 2:</strong> Thực hành đo ngoài sân trường và báo cáo kết quả.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 text-right">
+                <button onclick="toggleInfoModal()" class="bg-[#1d4ed8] text-white font-bold px-4 py-2 rounded-xl text-sm">
+                    Đóng lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HỘP THÔNG BÁO TOAST (THAY THẾ ALERT) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-semibold hidden items-center gap-2.5 z-50">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">Thông báo</span>
+    </div>
+
+    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC -->
+    <script>
+        // ==========================================
+        // 1. ĐIỀU HƯỚNG TAB HOẠT ĐỘNG
+        // ==========================================
+        function switchTab(tabIndex) {
+            // Ẩn tất cả các panel
+            for (let i = 1; i <= 5; i++) {
+                const panel = document.getElementById(`tab-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const badge = btn.querySelector('span:first-child');
+                
+                if (i === tabIndex) {
+                    panel.classList.remove('hidden');
+                    btn.classList.add('border-[#1d4ed8]', 'bg-white', 'text-[#1d4ed8]', 'shadow-sm');
+                    btn.classList.remove('border-transparent', 'text-slate-600');
+                    badge.classList.remove('bg-slate-200', 'text-slate-700');
+                    badge.classList.add('bg-blue-100', 'text-blue-700');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('border-[#1d4ed8]', 'bg-white', 'text-[#1d4ed8]', 'shadow-sm');
+                    btn.classList.add('border-transparent', 'text-slate-600');
+                    badge.classList.add('bg-slate-200', 'text-slate-700');
+                    badge.classList.remove('bg-blue-100', 'text-blue-700');
+                }
+            }
+        }
+
+        function toggleInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Định dạng số thập phân kiểu Việt Nam (dấu phẩy)
+        function formatVN(num, decimals = 2) {
+            return num.toFixed(decimals).replace('.', ',');
+        }
+
+        // ==========================================
+        // 2. TAB 1: KHỞI ĐỘNG - BẬT/TẮT MÔ HÌNH TOÁN HỌC
+        // ==========================================
+        let isModelVisible = false;
+        function toggleMathModel() {
+            isModelVisible = !isModelVisible;
+            const overlay = document.getElementById('mathModelOverlay');
+            const badge = document.getElementById('questionBadge');
+            const btn = document.getElementById('toggleModelBtn');
+
+            if (isModelVisible) {
+                overlay.classList.remove('hidden');
+                badge.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i><span>Ẩn mô hình tam giác</span>';
+                btn.classList.replace('bg-[#1d4ed8]', 'bg-slate-700');
+            } else {
+                overlay.classList.add('hidden');
+                badge.classList.remove('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i><span>Hiện mô hình tam giác vuông</span>';
+                btn.classList.replace('bg-slate-700', 'bg-[#1d4ed8]');
+            }
+        }
+
+        // ==========================================
+        // 3. TAB 2: MÔ PHỎNG TƯƠNG TÁC GEOGEBRA
+        // ==========================================
+        function updateSimulation() {
+            const alpha = parseFloat(document.getElementById('sliderAlpha').value);
+            const dist = parseFloat(document.getElementById('sliderDist').value);
+            const eye = parseFloat(document.getElementById('sliderEye').value);
+
+            // Tính toán lượng giác
+            const rad = alpha * Math.PI / 180;
+            const sinVal = Math.sin(rad);
+            const cosVal = Math.cos(rad);
+            const tanVal = Math.tan(rad);
+
+            const poleAboveEye = dist * tanVal;
+            const totalHeight = poleAboveEye + eye;
+
+            // Cập nhật nhãn thanh trượt
+            document.getElementById('valAlpha').textContent = `${alpha}°`;
+            document.getElementById('valDist').textContent = `${formatVN(dist, 1)} m`;
+            document.getElementById('valEye').textContent = `${formatVN(eye, 2)} m`;
+
+            // Cập nhật khung tính chiều cao (màu vàng)
+            document.getElementById('formulaLine1').innerHTML = 
+                `h = ${formatVN(dist, 1)} · tan ${alpha}° + ${formatVN(eye, 1)}`;
+            document.getElementById('formulaLine2').innerHTML = 
+                `≈ ${formatVN(dist, 1)} · ${formatVN(tanVal, 2)} + ${formatVN(eye, 1)} ≈ <span class="text-rose-600 font-extrabold text-xl">${formatVN(totalHeight, 1)} (m)</span>`;
+
+            // Cập nhật bảng tỉ số lượng giác động
+            document.getElementById('thCurrentAngle').textContent = `α = ${alpha}°`;
+            document.getElementById('tdSin').textContent = formatVN(sinVal, 2);
+            document.getElementById('tdCos').textContent = formatVN(cosVal, 2);
+            document.getElementById('tdTan').textContent = formatVN(tanVal, 2);
+
+            // Cập nhật đồ họa SVG trực quan
+            // Tọa độ cố định của chân cột cờ: x = 455, y_ground = 305
+            const poleX = 455;
+            const groundY = 305;
+
+            // Tỉ lệ hiển thị khoảng cách d (từ 5m -> 25m ánh xạ sang chiều rộng pixel từ 140px -> 355px)
+            const pixelDist = 110 + ((dist - 5) / 20) * 245;
+            const personX = poleX - pixelDist;
+            const eyeX = personX + 18;
+
+            // Chiều cao tầm mắt (1.2m -> 1.8m ánh xạ sang 38px -> 58px)
+            const eyePixelOffset = 32 + ((eye - 1.2) / 0.6) * 26;
+            const eyeY = groundY - eyePixelOffset;
+
+            // Tính vị trí đỉnh cột cờ trên SVG dựa theo góc alpha thực tế trên màn hình
+            let topPoleY = eyeY - pixelDist * Math.tan(rad);
+            // Giới hạn khung nhìn SVG để cột cờ không vượt khỏi khung trên
+            if (topPoleY < 32) {
+                topPoleY = 32;
+            }
+
+            // Di chuyển người đo
+            const personOffsetY = eyeY - 256;
+            document.getElementById('svgPerson').setAttribute('transform', `translate(${personX}, ${personOffsetY})`);
+
+            // Cập nhật cột cờ & lá cờ
+            document.getElementById('svgPole').setAttribute('y1', topPoleY);
+            document.getElementById('svgFlag').setAttribute('points', `${poleX - 3},${topPoleY + 3} ${poleX - 70},${topPoleY + 19} ${poleX - 3},${topPoleY + 37}`);
+
+            // Cập nhật thước đo chiều cao h bên phải
+            const heightMarkerLine = document.querySelector('#simSvg line[x1="472"]');
+            const heightTopTick = document.querySelector('#simSvg line[y1="65"][x1="467"]');
+            if (heightMarkerLine) heightMarkerLine.setAttribute('y1', topPoleY);
+            if (heightTopTick) {
+                heightTopTick.setAttribute('y1', topPoleY);
+                heightTopTick.setAttribute('y2', topPoleY);
+            }
+            const heightLabel = document.getElementById('svgHeightLabel');
+            heightLabel.setAttribute('y', (topPoleY + groundY) / 2);
+            heightLabel.textContent = `h = ${formatVN(totalHeight, 1)} m`;
+
+            // Cập nhật đường ngang tầm mắt & tia ngắm cam
+            const hLine = document.getElementById('svgHorizontalLine');
+            hLine.setAttribute('x1', eyeX);
+            hLine.setAttribute('y1', eyeY);
+            hLine.setAttribute('y2', eyeY);
+
+            const sLine = document.getElementById('svgSightLine');
+            sLine.setAttribute('x1', eyeX);
+            sLine.setAttribute('y1', eyeY);
+            sLine.setAttribute('y2', topPoleY);
+
+            // Vẽ cung góc đỏ chính xác theo góc thực tế của tia ngắm trên màn hình
+            const visualAngle = Math.atan2(eyeY - topPoleY, poleX - eyeX);
+            const arcR = 46;
+            const arcEndX = eyeX + arcR * Math.cos(visualAngle);
+            const arcEndY = eyeY - arcR * Math.sin(visualAngle);
+            document.getElementById('svgAngleArc').setAttribute('d', `M ${eyeX + arcR},${eyeY} A ${arcR},${arcR} 0 0,0 ${arcEndX},${arcEndY}`);
+
+            const angleTxt = document.getElementById('svgAngleText');
+            angleTxt.setAttribute('x', eyeX + arcR + 8);
+            angleTxt.setAttribute('y', eyeY - 10);
+            angleTxt.textContent = `${alpha}°`;
+
+            // Cập nhật nhãn chiều cao mắt & khoảng cách d
+            const eyeLbl = document.getElementById('svgEyeLabel');
+            eyeLbl.setAttribute('y', (eyeY + groundY) / 2 + 4);
+            eyeLbl.textContent = `${formatVN(eye, 1)} m`;
+
+            document.getElementById('svgDistLine').setAttribute('x1', personX);
+            document.getElementById('svgDistTickL').setAttribute('x1', personX);
+            document.getElementById('svgDistTickL').setAttribute('x2', personX);
+            const distTxt = document.getElementById('svgDistText');
+            distTxt.setAttribute('x', (personX + poleX) / 2);
+            distTxt.textContent = `${formatVN(dist, 1)} m`;
+        }
+
+        function resetSimulation() {
+            document.getElementById('sliderAlpha').value = 35;
+            document.getElementById('sliderDist').value = 10;
+            document.getElementById('sliderEye').value = 1.5;
+            updateSimulation();
+            showToast('Đã đặt lại thông số mẫu: α = 35°, d = 10 m');
+        }
+
+        // ==========================================
+        // 4. TAB 3: MÔ PHỎNG ĐỌC SỐ ĐO GIÁC KẾ
+        // ==========================================
+        function updateClinometer() {
+            const alpha = parseInt(document.getElementById('clinoSlider').value);
+            const plumbMark = 90 - alpha;
+
+            document.getElementById('clinometerGroup').setAttribute('transform', `rotate(${-alpha}, 210, 85)`);
+            document.getElementById('clinometerReadout').textContent = `Góc nâng α = ${alpha}°`;
+            document.getElementById('plumbReadingText').textContent = `Chỉ vạch: ${plumbMark}°`;
+            document.getElementById('clinoCalcText').textContent = `90° - ${plumbMark}° = ${alpha}°`;
+        }
+
+        function checkClinoQuiz(selected, btnEl) {
+            const feedback = document.getElementById('clinoQuizFeedback');
+            const buttons = document.querySelectorAll('.clino-quiz-btn');
+            buttons.forEach(b => {
+                b.classList.remove('bg-emerald-600', 'text-white', 'bg-rose-600', 'border-emerald-600', 'border-rose-600');
+            });
+
+            feedback.classList.remove('hidden');
+            if (selected === 30) {
+                btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                feedback.className = 'mt-2.5 text-xs font-bold text-emerald-800 bg-emerald-100 p-2.5 rounded-lg';
+                feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Chính xác! Góc nâng α = 90° − 60° = 30°.';
+            } else {
+                btnEl.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                feedback.className = 'mt-2.5 text-xs font-bold text-rose-800 bg-rose-100 p-2.5 rounded-lg';
+                feedback.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> Chưa đúng rồi! Hãy nhớ công thức: α = 90° − số đo dây dọi chỉ (90° − 60° = 30°).';
+            }
+        }
+
+        // ==========================================
+        // 5. TAB 4: THỰC HÀNH & NHẬP LIỆU NHÓM
+        // ==========================================
+        const initialGroups = [
+            { name: 'Nhóm 1 - Tổ 1', dist: 10.0, eye: 1.50, angle: 35.0 },
+            { name: 'Nhóm 2 - Tổ 2', dist: 12.0, eye: 1.48, angle: 30.5 },
+            { name: 'Nhóm 3 - Tổ 3', dist: 8.5,  eye: 1.55, angle: 39.5 }
+        ];
+
+        let groupRecords = [...initialGroups];
+
+        function calcHeight(dist, eye, angle) {
+            return dist * Math.tan(angle * Math.PI / 180) + eye;
+        }
+
+        function previewGroupCalc() {
+            const d = parseFloat(document.getElementById('inputDist').value);
+            const e = parseFloat(document.getElementById('inputEye').value);
+            const a = parseFloat(document.getElementById('inputAngle').value);
+            const previewEl = document.getElementById('previewHeightResult');
+
+            if (!isNaN(d) && !isNaN(e) && !isNaN(a) && d > 0 && a > 0 && a < 90) {
+                const h = calcHeight(d, e, a);
+                previewEl.textContent = `${formatVN(h, 2)} m`;
+            } else {
+                previewEl.textContent = '-- m';
+            }
+        }
+
+        function addGroupRecord(event) {
+            event.preventDefault();
+            const name = document.getElementById('inputGroupName').value.trim();
+            const dist = parseFloat(document.getElementById('inputDist').value);
+            const eye = parseFloat(document.getElementById('inputEye').value);
+            const angle = parseFloat(document.getElementById('inputAngle').value);
+
+            if (!name || isNaN(dist) || isNaN(eye) || isNaN(angle)) return;
+
+            groupRecords.push({ name, dist, eye, angle });
+            renderGroupData();
+
+            // Reset một phần form
+            document.getElementById('inputGroupName').value = '';
+            document.getElementById('inputDist').value = '';
+            document.getElementById('inputAngle').value = '';
+            document.getElementById('previewHeightResult').textContent = '-- m';
+
+            showToast(`Đã lưu kết quả của "${name}" vào bảng tổng hợp!`);
+        }
+
+        function deleteGroupRecord(index) {
+            groupRecords.splice(index, 1);
+            renderGroupData();
+            showToast('Đã xóa bản ghi nhóm khỏi bảng.');
+        }
+
+        function resetSampleGroups() {
+            groupRecords = [...initialGroups];
+            renderGroupData();
+            showToast('Đã khôi phục số liệu mẫu 3 nhóm.');
+        }
+
+        function renderGroupData() {
+            const tbody = document.getElementById('groupTableBody');
+            const chartContainer = document.getElementById('barChartContainer');
+            const avgEl = document.getElementById('avgClassHeight');
+
+            tbody.innerHTML = '';
+            chartContainer.innerHTML = '';
+
+            if (groupRecords.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-slate-400">Chưa có dữ liệu nhóm nào. Hãy nhập số liệu ở cột bên trái!</td></tr>';
+                avgEl.textContent = '0,00 m';
+                return;
+            }
+
+            let sumH = 0;
+            let maxH = 0;
+            const computed = groupRecords.map(item => {
+                const h = calcHeight(item.dist, item.eye, item.angle);
+                sumH += h;
+                if (h > maxH) maxH = h;
+                return { ...item, height: h };
+            });
+
+            const avgH = sumH / computed.length;
+            avgEl.textContent = `${formatVN(avgH, 2)} m`;
+
+            const colors = ['bg-blue-600', 'bg-emerald-600', 'bg-amber-500', 'bg-indigo-600', 'bg-rose-600', 'bg-cyan-600'];
+
+            computed.forEach((row, idx) => {
+                // Render hàng bảng
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-bold text-slate-800">${row.name}</td>
+                    <td class="py-2.5 px-3 text-center text-slate-600">${formatVN(row.dist, 1)}</td>
+                    <td class="py-2.5 px-3 text-center text-slate-600">${formatVN(row.eye, 2)}</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-blue-700">${formatVN(row.angle, 1)}°</td>
+                    <td class="py-2.5 px-3 text-right font-extrabold text-rose-600 bg-amber-50/60">${formatVN(row.height, 2)} m</td>
+                    <td class="py-2.5 px-2 text-center">
+                        <button onclick="deleteGroupRecord(${idx})" class="text-slate-400 hover:text-rose-600 transition" title="Xóa">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Render thanh biểu đồ cột ngang
+                const widthPercent = Math.min(100, Math.max(15, (row.height / (maxH * 1.15)) * 100));
+                const barColor = colors[idx % colors.length];
+                const barItem = document.createElement('div');
+                barItem.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                        <span class="text-slate-700">${row.name} <span class="font-normal text-slate-400">(d=${formatVN(row.dist,1)}m, α=${formatVN(row.angle,1)}°)</span></span>
+                        <span class="text-slate-900">${formatVN(row.height, 2)} m</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden">
+                        <div class="${barColor} h-3.5 rounded-full transition-all duration-500" style="width: ${widthPercent}%"></div>
+                    </div>
+                `;
+                chartContainer.appendChild(barItem);
+            });
+        }
+
+        // ==========================================
+        // 6. TAB 5: LUYỆN TẬP CỦNG CỐ & TỰ CHẤM ĐIỂM
+        // ==========================================
+        const explanations = {
+            1: 'Trong tam giác vuông, tỉ số giữa cạnh đối và cạnh kề của góc nhọn α chính là tang (tan α = đối / kề).',
+            2: 'Chiều cao cây = 12 · tan 45° + 1,5 = 12 · 1 + 1,5 = 13,5 (m).',
+            3: 'Khi góc nhọn α tăng (0° < α < 90°), giá trị tan α đồng biến nên tăng lên (tan 30° ≈ 0,58; tan 45° = 1).',
+            4: 'Chiều cao cột điện h = 15 · tan 30° ≈ 15 · 0,58 = 8,7 (m).'
+        };
+
+        function gradeQuiz() {
+            let score = 0;
+
+            // Chấm câu 1, 2, 3 (trắc nghiệm)
+            [1, 2, 3].forEach(qNum => {
+                const block = document.querySelector(`[data-q="${qNum}"]`);
+                const correct = block.getAttribute('data-ans');
+                const checked = block.querySelector(`input[name="q${qNum}"]:checked`);
+                const explainBox = block.querySelector('.q-explain');
+
+                explainBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+                if (checked && checked.value === correct) {
+                    score++;
+                    explainBox.classList.add('bg-emerald-100', 'text-emerald-900');
+                    explainBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Đúng!</strong> ${explanations[qNum]}`;
+                } else {
+                    explainBox.classList.add('bg-rose-100', 'text-rose-900');
+                    explainBox.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Chưa chính xác (Đáp án đúng: ${correct}).</strong> ${explanations[qNum]}`;
+                }
+            });
+
+            // Chấm câu 4 (tự luận điền số: chấp nhận 8.6 hoặc 8.7)
+            const block4 = document.querySelector('[data-q="4"]');
+            const val4 = parseFloat(document.getElementById('q4Input').value);
+            const explain4 = block4.querySelector('.q-explain');
+            explain4.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (!isNaN(val4) && Math.abs(val4 - 8.7) <= 0.15) {
+                score++;
+                explain4.classList.add('bg-emerald-100', 'text-emerald-900');
+                explain4.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Chính xác!</strong> ${explanations[4]}`;
+            } else {
+                explain4.classList.add('bg-rose-100', 'text-rose-900');
+                explain4.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Chưa đúng (Đáp số: 8,7 m).</strong> ${explanations[4]}`;
+            }
+
+            document.getElementById('scoreValue').textContent = score;
+            showToast(`Hoàn thành chấm điểm: Bạn đạt ${score}/4 câu!`);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('#quizList input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('q4Input').value = '';
+            document.querySelectorAll('.q-explain').forEach(el => el.classList.add('hidden'));
+            document.getElementById('scoreValue').textContent = '0';
+            showToast('Đã đặt lại phiếu bài tập.');
+        }
+
+        // Khởi tạo dữ liệu ban đầu khi tải trang
+        window.onload = function() {
+            updateSimulation();
+            updateClinometer();
+            renderGroupData();
+        };
+    </script>
+</body>
+</html>
